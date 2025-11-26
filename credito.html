@@ -132,7 +132,8 @@
   <!-- ======= Header/Navbar ======= -->
   <nav class="navbar navbar-default navbar-trans navbar-expand-lg fixed-top">
     <div class="container">
-      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarDefault" aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarDefault"
+        aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
         <span></span>
         <span></span>
         <span></span>
@@ -159,7 +160,8 @@
           </li>
 
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Pages</a>
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">Pages</a>
             <div class="dropdown-menu">
               <a class="dropdown-item " href="property-single.html">Property Single</a>
               <a class="dropdown-item " href="blog-single.html">Blog Single</a>
@@ -172,14 +174,15 @@
           </li>
           <li class="nav-item">
             <a class="nav-link active" href="openweather.html">Clima</a>
-          </li>          
+          </li>
           <li class="nav-item">
             <a class="nav-link active" href="contact.html">Contact</a>
           </li>
         </ul>
       </div>
 
-      <button type="button" class="btn btn-b-n navbar-toggle-box navbar-toggle-box-collapse" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01">
+      <button type="button" class="btn btn-b-n navbar-toggle-box navbar-toggle-box-collapse" data-bs-toggle="collapse"
+        data-bs-target="#navbarTogglerDemo01">
         <i class="bi bi-search"></i>
       </button>
 
@@ -195,7 +198,8 @@
           <div class="col-md-12 col-lg-8">
             <div class="title-single-box">
               <h1 class="title-single">Calcule su Crédito</h1>
-              <span class="color-text-a">En el siguiente formulario podrá realizar cálculos del crédito para adquirir su casa</span>
+              <span class="color-text-a">En el siguiente formulario podrá realizar cálculos del crédito para adquirir su
+                casa</span>
             </div>
           </div>
           <div class="col-md-12 col-lg-4">
@@ -220,8 +224,127 @@
         <div class="row">
           <div class="col-sm-12">
             <div class="contact-map box">
-              <div id="formularioCredito" >
-                Incluya aquí su formulario
+              <div id="formularioCredito">
+                <div class="container mt-5">
+                  <h2 class="mb-4">Formulario de Solicitud de Préstamo</h2>
+
+                  <form id="formPrestamo" action="#" method="post" role="form" class="php-email-form">
+
+                    <!-- Correo -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Correo</label>
+                        <input type="email" name="correo" class="form-control form-control-lg form-control-a"
+                          id="correo" placeholder="ejemplo@correo.com" required>
+                      </div>
+                    </div>
+
+                    <!-- Nombre -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" name="nombre" class="form-control form-control-lg form-control-a" id="nombre"
+                          placeholder="Ingrese su nombre completo" required>
+                      </div>
+                    </div>
+
+                    <!-- Fecha de nacimiento -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Fecha de Nacimiento</label>
+                        <input type="date" name="fechaNacimiento" class="form-control form-control-lg form-control-a"
+                          id="fechaNacimiento" required>
+                      </div>
+                    </div>
+
+                    <!-- Salario -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Salario Mensual</label>
+                        <input type="number" name="salario" class="form-control form-control-lg form-control-a"
+                          id="salario" placeholder="Ingrese su salario neto mensual" min="0" required>
+                      </div>
+                    </div>
+
+                    <!-- Tasa de interés -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Interés Anual</label>
+                        <input type="number" name="tasaInteres" class="form-control form-control-lg form-control-a"
+                          id="tasaInteres" value="7.10" step="0.01" required readonly>
+                      </div>
+                    </div>
+
+                    <!-- Plazo -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Plazo de Pago</label>
+                        <input type="range" class="form-range" id="plazo" min="1" max="30" step="1" value="10">
+                        <small class="text-muted" id="plazoValor">Plazo seleccionado: 10 años</small>
+                      </div>
+                    </div>
+
+                    <!-- Valor de la vivienda -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Valor de la Vivienda</label>
+                        <input type="number" name="valorVivienda" class="form-control form-control-lg form-control-a"
+                          id="valorVivienda" placeholder="Ingrese el valor de la vivienda" min="0" required>
+                      </div>
+                    </div>
+
+                    <!-- Monto a solicitar -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Monto a Solicitar</label>
+                        <input type="number" name="montoSolicitar" class="form-control form-control-lg form-control-a"
+                          id="montoSolicitar" required>
+                        <small class="text-muted">El monto máximo permitido es el 80% del valor de la vivienda.</small>
+                      </div>
+                    </div>
+
+                    <!-- Botón para calcular -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 text-center">
+                        <button type="button" class="btn btn-a" id="btnCalcular">Calcular</button>
+                      </div>
+                    </div>
+
+                    <!-- Pago mensual -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Pago mensual:</label>
+                        <input type="text" id="pagoMensual" class="form-control form-control-lg form-control-a"
+                          readonly>
+                      </div>
+                    </div>
+
+                    <!-- Salario mínimo requerido -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 form-group">
+                        <label class="form-label">Salario mínimo requerido:</label>
+                        <input type="text" id="salarioMinimo" class="form-control form-control-lg form-control-a"
+                          readonly>
+                        <div class="mt-1">
+                          <label id="estadoSalario" class="fw-lighter"></label><br>
+                          <label id="estadoEdad" class="fw-lighter"></label><br>
+                          <label id="porcFinanciar"></label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Botón para proyección -->
+                    <div class="row mb-3">
+                      <div class="col-md-12 text-center">
+                        <button type="button" class="btn btn-a" id="btnProyeccion">Mostrar Proyección</button>
+                      </div>
+                    </div>
+
+                    <!-- Tabla de proyección -->
+                    <div id="tablaProyeccion" class="mt-4"></div>
+
+                  </form>
+                </div>
               </div>
             </div>
           </div>
@@ -230,6 +353,216 @@
     </section><!-- End Contact Single-->
 
   </main><!-- End #main -->
+  <!--Scripts-->
+  <script>
+    /*rango de años*/
+    const rangoAnno = document.getElementById('plazo');
+    rangoAnno.addEventListener('input', function () {
+      const years = rangoAnno.value;
+      document.getElementById('plazoValor').textContent = `Plazo seleccionado: ${years} años`;
+    });
+
+    /*boton calcular*/
+    document.getElementById('btnCalcular').addEventListener('click', function () {
+      //Verifica porcentaje
+      const ms = parseFloat(document.getElementById('montoSolicitar').value);
+      const valorVivienda = document.getElementById('valorVivienda').value
+
+      const financiar = ms * 100 / valorVivienda
+      if (financiar > 80) {
+        alert("a " + financiar);
+        document.getElementById("estadoSalario").textContent = "";
+        document.getElementById("estadoEdad").textContent = "";
+        document.getElementById("porcFinanciar").textContent = "";
+        return;
+      }
+      // Valores del formulario
+      const tasaAnual = parseFloat(document.getElementById('tasaInteres').value);
+      const años = parseInt(document.getElementById('plazo').value);
+
+      // Convertir tasa anual a tasa mensual
+      const tm = tasaAnual / 12;  // porcentaje
+      const tasaDecimal = tm / 100; // convertir a decimal
+
+      // Plazo en meses
+      const p = años * 12;
+
+      // Fórmula del pago mensual
+      const numerador = ms * tasaDecimal * Math.pow(1 + tasaDecimal, p);
+      const denominador = Math.pow(1 + tasaDecimal, p) - 1;
+      const pm = numerador / denominador; // Pago Mensual
+      const sm = pm / 0.40; // Salario Minimo
+      const salario = document.getElementById('salario').value
+      const etiquetaSalario = document.getElementById('estadoSalario');
+      const etiquetaEdad = document.getElementById('estadoEdad');
+
+      // Mostrar el resultado
+      document.getElementById('pagoMensual').value = pm.toFixed(2);
+      document.getElementById('salarioMinimo').value = sm.toFixed(2);
+      if (salario >= sm) {
+        etiquetaSalario.textContent = "Monto de salario suficiente para el crédito";
+        etiquetaSalario.style.color = "green";
+      } else {
+        etiquetaSalario.textContent = "Monto de salario insuficiente";
+        etiquetaSalario.style.color = "red";
+      }
+
+      const fechaNacimientoInput = document.getElementById("fechaNacimiento").value;
+      // Verificar que se haya ingresado fecha
+      if (!fechaNacimientoInput) {
+        alert("Por favor ingrese la fecha de nacimiento.");
+        return;
+      }
+
+      const fechaNacimiento = new Date(fechaNacimientoInput);
+      const hoy = new Date();
+
+      let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
+      const mes = hoy.getMonth() - fechaNacimiento.getMonth();
+
+      // Ajustar si aún no cumple años este año
+      if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
+        edad--;
+      }
+
+      if (edad > 22 && edad < 55) {
+        estadoEdad.textContent = "Cliente con edad suficiente para crédito";
+        estadoEdad.style.color = "green";
+      } else {
+        estadoEdad.textContent = "Cliente no califica para crédito por edad";
+        estadoEdad.style.color = "red";
+      }
+      document.getElementById('porcFinanciar').textContent = `% a Financiar: ${financiar}%`;
+
+      // LocalStorage
+      const datos = {
+        correo: document.getElementById("correo").value,
+        nombre: document.getElementById("nombre").value,
+        fechaNacimiento: document.getElementById("fechaNacimiento").value,
+        salario: document.getElementById("salario").value,
+        tasaInteres: document.getElementById("tasaInteres").value,
+        valorVivienda: document.getElementById("valorVivienda").value,
+        montoSolicitar: document.getElementById("montoSolicitar").value,
+        plazo: document.getElementById("plazo").value,
+        cuota: document.getElementById("pagoMensual").value,
+        ingresoRequerido: document.getElementById("salarioMinimo").value,
+        mensajeSalario: document.getElementById("estadoSalario").textContent,
+        mensajeEdad: document.getElementById("estadoEdad").textContent,
+        mensajePorcentaje: document.getElementById("porcFinanciar").textContent,
+      };
+      localStorage.setItem("creditoDatos", JSON.stringify(datos));
+      alert("Datos guardados correctamente");
+    });
+
+    // Cargar datos al abrir la página
+    window.addEventListener("load", function () {
+
+      const datosGuardados = localStorage.getItem("creditoDatos");
+      if (!datosGuardados) return; // no hay nada guardado aún
+
+      const datos = JSON.parse(datosGuardados);
+
+      document.getElementById("correo").value = datos.correo;
+      document.getElementById("nombre").value = datos.nombre;
+      document.getElementById("fechaNacimiento").value = datos.fechaNacimiento;
+      document.getElementById("salario").value = datos.salario;
+      document.getElementById("valorVivienda").value = datos.valorVivienda;
+      document.getElementById("montoSolicitar").value = datos.montoSolicitar;
+      document.getElementById("plazo").value = datos.plazo;
+      document.getElementById("tasaInteres").value = datos.tasaInteres;
+      document.getElementById("pagoMensual").value = datos.cuota;
+      document.getElementById("salarioMinimo").value = datos.ingresoRequerido;
+      document.getElementById("estadoSalario").textContent = datos.mensajeSalario;
+      document.getElementById("estadoEdad").textContent = datos.mensajeEdad;
+      document.getElementById("porcFinanciar").textContent = datos.mensajePorcentaje;
+      // Restaurar color del mensaje
+      if (datos.mensajeSalario.includes("suficiente")) {
+        document.getElementById("estadoSalario").style.color = "green";
+      } else {
+        document.getElementById("estadoSalario").style.color = "red";
+      }
+      if (datos.mensajeEdad.includes("suficiente")) {
+        document.getElementById("estadoEdad").style.color = "green";
+      } else {
+        document.getElementById("estadoEdad").style.color = "red";
+      }
+    });
+
+    function interes(tasaMensual, mes, pagoMensual, montoSolicitado) {
+
+      var vInteres = 0;
+      var amortiza = montoSolicitado;
+
+      for (var i = 1; i <= mes; i++) {
+        vInteres = (amortiza * (tasaMensual / 100));
+        amortiza = amortiza - (pagoMensual - vInteres);
+      }
+      return vInteres;
+    }
+
+    document.getElementById('btnProyeccion').addEventListener('click', function () {
+
+      const ms = parseFloat(document.getElementById('montoSolicitar').value);
+      const tasaAnual = parseFloat(document.getElementById('tasaInteres').value);
+      const años = parseInt(document.getElementById('plazo').value);
+
+      // Tasa mensual
+      const tasaMensual = tasaAnual / 12;
+
+      // Pago mensual ya calculado
+      const pagoMensual = parseFloat(document.getElementById('pagoMensual').value);
+
+      // Total de meses
+      const totalMeses = años * 12;
+
+      // Inicializar saldo
+      let saldo = ms;
+
+      // Inicia la tabla HTML
+      let tabla = `
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th>Mes</th>
+                    <th>Pago Mensual</th>
+                    <th>Intereses</th>
+                    <th>Amortización</th>
+                    <th>Saldo</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+      for (let i = 1; i <= totalMeses; i++) {
+
+        // Calcular interés usando tu función
+        let interesMes = interes(tasaMensual, 1, pagoMensual, saldo);
+
+        // Amortización
+        let amortizacion = pagoMensual - interesMes;
+
+        // Nuevo saldo
+        saldo = saldo - amortizacion;
+
+        // Agregar fila a la tabla
+        tabla += `
+            <tr>
+                <td>${i}</td>
+                <td>${pagoMensual.toLocaleString("es-ES", { minimumFractionDigits: 2 })}</td>
+                <td>${interesMes.toLocaleString("es-ES", { minimumFractionDigits: 2 })}</td>
+                <td>${amortizacion.toLocaleString("es-ES", { minimumFractionDigits: 2 })}</td>
+                <td>${saldo.toLocaleString("es-ES", { minimumFractionDigits: 2 })}</td>
+            </tr>
+        `;
+      }
+
+      tabla += `</tbody></table>`;
+
+      // Mostrar tabla
+      document.getElementById('tablaProyeccion').innerHTML = tabla;
+    });
+
+  </script>
 
   <!-- ======= Footer ======= -->
   <section class="section-footer">
@@ -389,7 +722,8 @@
   </footer><!-- End  Footer -->
 
   <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

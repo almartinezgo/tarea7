@@ -82,7 +82,7 @@
           </li>
           <li class="nav-item">
             <a class="nav-link active" href="openweather.html">Clima</a>
-          </li>          
+          </li>
           <li class="nav-item">
             <a class="nav-link active" href="contact.html">Contact</a>
           </li>
@@ -132,60 +132,95 @@
 
           <!-- ======= Datos de Propiedades ======= -->
 
-          <div class="col-md-4">
-            <div class="card-box-a card-shadow">
-              <div class="img-box-a">
-                <img src="assets/img/property-7.jpg" alt="" class="img-a img-fluid">
-              </div>
-              <div class="card-overlay">
-                <div class="card-overlay-a-content">
-                  <div class="card-header-a">
-                    <h2 class="card-title-a">
-                      <a href="#">Apartment</a>
-                    </h2>
-                    <p class="link-a">Totalmente equipado con todo lo que usted necesita para vivir</p>
-                  </div>
-                  <div class="card-body-a">
-                    <div class="price-box d-flex">
-                      <span class="price-a">Rent | $ 575.25</span>
-                    </div>
-                  </div>
-                  <div class="card-footer-a">
-                    <ul class="card-info d-flex justify-content-around">
-                      <li>
-                        <h4 class="card-info-title">Area</h4>
-                        <span>120m
-                          <sup>2</sup>
-                        </span>
-                      </li>
-                      <li>
-                        <h4 class="card-info-title">Rooms</h4>
-                        <span>2</span>
-                      </li>
-                      <li>
-                        <h4 class="card-info-title">Floors</h4>
-                        <span>1</span>
-                      </li>
-                      <li>
-                        <h4 class="card-info-title">Garages</h4>
-                        <span>1</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
 
           <!-- ======= Fin de Datos de Propiedades ======= -->
 
         </div>
-
-        
-
       </div>
     </section><!-- End Property Grid Single-->
+
+    <script>
+      function cargarPropiedades() {
+        fetch('https://si0sgs.github.io/EstateAgency/datos/propiedades.json')
+          .then(response => response.json())
+          .then(data => {
+            console.log('Datos recibidos:', data); // Ver la estructura real
+
+            // Si es un objeto con una propiedad que contiene el array
+            let propiedadesArray;
+
+            if (Array.isArray(data)) {
+              // Si data es directamente un array
+              propiedadesArray = data;
+            } else if (data.propiedades && Array.isArray(data.propiedades)) {
+              // Si data tiene propiedad "propiedades" que es array
+              propiedadesArray = data.propiedades;
+            } else if (data.data && Array.isArray(data.data)) {
+              // Si data tiene propiedad "data" que es array
+              propiedadesArray = data.data;
+            } else {
+              // Si no podemos encontrar el array, mostramos error
+              console.error('No se pudo encontrar el array de propiedades:', data);
+              return;
+            }
+
+            const contenedor = document.getElementById('datosPropiedades');
+
+            propiedadesArray.forEach(propiedad => {
+              const propiedadHTML = `
+                    <div class="col-md-4">
+                        <div class="card-box-a card-shadow">
+                            <div class="img-box-a">
+                                <img src="${propiedad.imagen}" alt="${propiedad.clasificacion}" class="img-a img-fluid">
+                            </div>
+                            <div class="card-overlay">
+                                <div class="card-overlay-a-content">
+                                    <div class="card-header-a">
+                                        <h2 class="card-title-a">
+                                            <a href="#">${propiedad.clasificacion}</a>
+                                        </h2>
+                                        <p class="link-a">${propiedad.descripcion}</p>
+                                    </div>
+                                    <div class="card-body-a">
+                                        <div class="price-box d-flex">
+                                            <span class="price-a">${propiedad.tipo} | $ ${propiedad.precio}</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer-a">
+                                        <ul class="card-info d-flex justify-content-around">
+                                            <li>
+                                                <h4 class="card-info-title">Area</h4>
+                                                <span>${propiedad.detalle.area}m<sup>2</sup></span>
+                                            </li>
+                                            <li>
+                                                <h4 class="card-info-title">Rooms</h4>
+                                                <span>${propiedad.detalle.rooms}</span>
+                                            </li>
+                                            <li>
+                                                <h4 class="card-info-title">Floors</h4>
+                                                <span>${propiedad.detalle.floors}</span>
+                                            </li>
+                                            <li>
+                                                <h4 class="card-info-title">Garages</h4>
+                                                <span>${propiedad.detalle.garages}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+              contenedor.innerHTML += propiedadHTML;
+            });
+          })
+          .catch(error => {
+            console.error('Error al cargar las propiedades:', error);
+          });
+      }
+
+      document.addEventListener('DOMContentLoaded', cargarPropiedades);
+    </script>
 
   </main><!-- End #main -->
 
@@ -354,6 +389,7 @@
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
